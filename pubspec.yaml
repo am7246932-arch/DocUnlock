@@ -1,0 +1,33 @@
+name: docunlock
+description: Offline document password organizer and access helper.
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  file_picker: ^8.1.7
+  shared_preferences: ^2.3.5
+  flutter_secure_storage: ^9.2.4
+  archive: ^3.6.1
+  xml: ^6.5.0
+  excel: ^4.0.6
+  path: ^1.9.0
+  intl: ^0.19.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/docunlock_icon.png
+
+flutter_launcher_icons:
+  android: true
+  image_path: assets/docunlock_icon.png
+  adaptive_icon_background: '#071B45'
+  adaptive_icon_foreground: assets/docunlock_icon.png
