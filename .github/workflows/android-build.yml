@@ -23,9 +23,22 @@ jobs:
         run: flutter create --platforms=android --org com.docunlock --project-name docunlock .
 
       - name: Install Android SDK 36
+        shell: bash
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+
+          SDKMANAGER=$(find "$SDK_ROOT" -type f -name sdkmanager | head -n 1)
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: sdkmanager not found"
+            exit 1
+          fi
+
+          echo "Found sdkmanager: $SDKMANAGER"
+
+          yes | "$SDKMANAGER" --licenses || true
+
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set compileSdk to 36
         run: |
@@ -37,7 +50,10 @@ jobs:
 
           for file in files:
               content = file.read_text()
-              updated = content.replace("flutter.compileSdkVersion", "36")
+              updated = content.replace(
+                  "flutter.compileSdkVersion", "36"
+              )
+
               if updated != content:
                   file.write_text(updated)
                   print("Updated:", file)
